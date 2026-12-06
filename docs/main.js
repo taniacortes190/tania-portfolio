@@ -1,5 +1,85 @@
 // ---------- Datos de proyectos ----------
 const PROJECTS = {
+  chupachups: {
+    title: 'Chupa Chups',
+    sub: 'forever fun',
+    tags: ['Dirección de arte', 'Contenido digital', 'Motion'],
+    text: 'Dirección de arte y contenido para Chupa Chups México bajo la plataforma Forever Fun: campañas de temporada, piezas para redes, colaboraciones con talento y series en vídeo.',
+    // Descripción provisional
+    story: {
+      lead: 'Una marca icónica que se vuelve <em>contenido</em> todos los días.',
+      text: 'Construimos un lenguaje visual lleno de color, humor y cultura pop mexicana para mantener a Chupa Chups presente todo el año: desde un post de producto hasta una serie con presentador propio.',
+      words: ['color', 'humor', 'cultura pop', 'vídeo'],
+    },
+    gallery: [
+      ['story', 'g-5'],
+      ['cc-portada.jpg', 'g-7'],
+      ['module', {
+        n: '01', title: 'Forever Fun',
+        text: 'La plataforma de marca: color saturado, tipografía inflada y retratos que juegan con el producto.',
+        cols: 3,
+        items: [
+          ['cc-fun-bigote.jpg', 'm-v'],
+          ['cc-fun-beso.jpg', 'm-v'],
+          ['cc-fun-chica.jpg', 'm-v'],
+          ['cc-fun-flores.jpg', 'm-v'],
+          ['cc-fun-mexico.jpg', 'm-v'],
+          ['cc-giveaway.jpg', 'm-v'],
+        ],
+      }],
+      ['module', {
+        n: '02', title: 'Campañas en vídeo', cols: 4, wide: true,
+        text: 'A Year of Fun: piezas cortas para redes con historias cotidianas donde el producto es el giro final.',
+        items: [
+          ['video', 'cc-outfit.mp4', 'm-t', 'cc-outfit-poster.jpg'],
+          ['video', 'cc-aula.mp4', 'm-t', 'cc-aula-poster.jpg'],
+          ['video', 'cc-cafeteria.mp4', 'm-t', 'cc-cafeteria-poster.jpg'],
+          ['video', 'cc-pixel.mp4', 'm-t', 'cc-pixel-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '03', title: 'Producto en redes',
+        text: 'Cada lanzamiento con su propio mundo: del verano al fútbol, del Año Nuevo a un globo aerostático.',
+        cols: 3,
+        items: [
+          ['cc-mini.jpg', 'm-v'],
+          ['cc-friki.jpg', 'm-v'],
+          ['cc-crazy-dips.jpg', 'm-v'],
+          ['cc-mentos.jpg', 'm-v'],
+          ['cc-ano-nuevo.jpg', 'm-v'],
+          ['cc-globo.jpg', 'm-v'],
+        ],
+      }],
+      ['module', {
+        n: '04', title: 'Temporadas', cols: 4, wide: true,
+        text: 'Halloween y Navidad contadas como mini historias, con set, vestuario y animación propios.',
+        items: [
+          ['video', 'cc-halloween.mp4', 'm-t', 'cc-halloween-poster.jpg'],
+          ['video', 'cc-navidad-1.mp4', 'm-t', 'cc-navidad-1-poster.jpg'],
+          ['video', 'cc-navidad-2.mp4', 'm-t', 'cc-navidad-2-poster.jpg'],
+          ['video', 'cc-navidad-3.mp4', 'm-t', 'cc-navidad-3-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '05', title: 'Talento y colaboraciones', cols: 4, wide: true,
+        text: 'Retratos en movimiento, alianzas deportivas y un presentador para la serie de la marca.',
+        items: [
+          ['cc-salto-ella.jpg', 'm-v'],
+          ['cc-salto-el.jpg', 'm-v'],
+          ['cc-diablos.jpg', 'm-v'],
+          ['cc-presentador.jpg', 'm-v'],
+        ],
+      }],
+      ['module', {
+        n: '06', title: 'Series y formatos largos',
+        text: '“A ver qué Chups”, una serie con presentador propio, y contenido con creadores. Con sonido: dale play.',
+        items: [
+          ['film', 'cc-aver.mp4', 'm-t', 'cc-aver-poster.jpg'],
+          ['film', 'cc-andres.mp4', 'm-t', 'cc-andres-poster.jpg'],
+        ],
+      }],
+    ],
+  },
   gud: {
     title: 'GÜD',
     sub: 'bebida vegetal',
@@ -200,9 +280,14 @@ function renderItem(p, [kind, a, b, c]) {
   if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
   if (kind === 'story') return renderStory(p, a);
   if (kind === 'video') {
-    // en silencio y en bucle; con "reducir movimiento" no arranca solo y muestra controles
-    const play = REDUCED_MOTION ? 'controls' : 'autoplay loop';
-    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="metadata" aria-label="${p.title}"></video>`;
+    // en silencio y en bucle; se reproduce solo mientras está en pantalla (ver watchVideos).
+    // Con "reducir movimiento" no arranca solo y muestra controles
+    const play = REDUCED_MOTION ? 'controls' : 'data-autoplay loop';
+    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="none" aria-label="${p.title}"></video>`;
+  }
+  if (kind === 'film') {
+    // vídeo largo con sonido: no arranca solo, se ve con controles
+    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} controls playsinline preload="none" aria-label="${p.title}"></video>`;
   }
   return `<img class="${a}" src="img/${kind}" alt="${p.title}" loading="lazy">`;
 }
@@ -230,7 +315,21 @@ function renderProject(key) {
       <strong>${PROJECTS[next].title} <em>${PROJECTS[next].sub}</em> →</strong>
     </div>`;
   panelContent.querySelector('.case__next').addEventListener('click', () => openProject(next));
+  watchVideos();
   panelInner.scrollTop = 0;
+}
+
+// Los vídeos en bucle solo se cargan y reproducen cuando están a la vista
+const videoWatcher = new IntersectionObserver(entries => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {});
+    else target.pause();
+  });
+}, { rootMargin: '200px 0px' });
+
+function watchVideos() {
+  videoWatcher.disconnect();
+  panelContent.querySelectorAll('video[data-autoplay]').forEach(v => videoWatcher.observe(v));
 }
 
 function openProject(key) {
@@ -241,6 +340,8 @@ function openProject(key) {
   history.replaceState(null, '', `#${key}`);
 }
 function closeProject() {
+  videoWatcher.disconnect();
+  panelContent.querySelectorAll('video').forEach(v => v.pause());
   panel.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('no-scroll');
