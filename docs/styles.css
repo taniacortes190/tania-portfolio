@@ -933,14 +933,18 @@ html { overflow-x: clip; }
 }
 
 /* ---------- Caso de estudio: muro de piezas ----------
-   Todas las piezas en columnas (estilo masonry), sin recortar su proporción. */
+   Todas las piezas en una cuadrícula de 3 columnas. Los carruseles van en bloques de 2×2
+   junto a una pieza vertical que ocupa dos filas. Los cuadrados se recortan apenas
+   (proporción 1.075) para que dos filas midan lo mismo que una story 9:16. */
 .case__wall .case__module-head { grid-template-rows: auto; }
 .case__wall .case__module-head h3 { grid-row: 1; }
-.case__wall-cols { grid-column: span 12; column-count: 4; column-gap: 16px; }
-.case__wall-cols > img, .case__wall-cols > video {
-  display: block; width: 100%; height: auto; margin: 0 0 16px; break-inside: avoid;
-}
+.case__wall-grid { grid-column: span 12; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case__wall-grid > img, .case__wall-grid > video { display: block; width: 100%; object-fit: cover; }
+.case__wall-grid > .w-sq { aspect-ratio: 1.075; height: auto; }
+.case__wall-grid > .w-v { aspect-ratio: 4 / 5; height: auto; }
+/* la pieza alta no empuja la altura de las filas: se estira a lo que miden los cuadrados */
+.case__wall-grid > .w-tall { grid-row: span 2; height: 0; min-height: 100%; }
+.case__wall-grid > .w-full { grid-column: 1 / -1; height: auto; }
 @media (max-width: 900px) {
-  .case__wall-cols { column-count: 2; column-gap: 10px; }
-  .case__wall-cols > img, .case__wall-cols > video { margin-bottom: 10px; }
+  .case__wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; grid-auto-flow: row dense; }
 }

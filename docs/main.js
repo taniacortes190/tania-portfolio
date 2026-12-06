@@ -93,33 +93,38 @@ const PROJECTS = {
     },
     gallery: [
       ['se-kv.jpg', 'g-12'],
-      ['story', 'g-6'],
-      ['se-100-anos.jpg', 'g-6'],
-      // Todas las piezas juntas, sin dividir por campaña: lo que importa es la continuidad
+      ['story', 'g-4'],
+      ['se-100-anos.jpg', 'g-4'],
+      ['se-ahr-post.jpg', 'g-4'],
+      // Todas las piezas en una sola composición de 3 columnas, sin dividir por campaña.
+      // 'w-sq' cuadrado · 'w-v' vertical 4:5 · 'w-tall' ocupa dos filas · 'w-full' todo el ancho
       ['wall', {
         title: 'Un mismo lenguaje',
         text: 'Distintas campañas —industria, eventos, lanzamientos— con un sistema constante: el verde de marca, fotografía real y mensajes cortos con intención.',
         items: [
-          ['video', 'se-ahr-story.mp4', '', 'se-ahr-story-poster.jpg'],
-          ['se-bebidas-1.jpg'],
-          ['se-hvac-1.jpg'],
-          ['se-qed-anotacion.jpg'],
-          ['video', 'se-trc.mp4', '', 'se-trc-poster.jpg'],
-          ['se-juego-1.jpg'],
-          ['se-expo-post.jpg'],
-          ['se-hvac-2.jpg'],
-          ['se-qed-onepager.jpg'],
-          ['se-bebidas-2.jpg'],
-          ['se-juego-4.jpg'],
-          ['video', 'se-expo-reel.mp4', '', 'se-expo-reel-poster.jpg'],
-          ['se-qed-auto.jpg'],
-          ['se-bebidas-3.jpg'],
-          ['se-ahr-post.jpg'],
-          ['se-juego-2.jpg'],
-          ['se-trc-linkedin.jpg'],
-          ['se-expo-story.jpg'],
-          ['se-bebidas-4.jpg'],
-          ['se-juego-3.jpg'],
+          // carrusel industria de bebidas + story AHR Expo
+          ['se-bebidas-1.jpg', 'w-sq'],
+          ['se-bebidas-2.jpg', 'w-sq'],
+          ['video', 'se-ahr-story.mp4', 'w-tall', 'se-ahr-story-poster.jpg'],
+          ['se-bebidas-3.jpg', 'w-sq'],
+          ['se-bebidas-4.jpg', 'w-sq'],
+          // reel Expo Pack + carrusel La energía que impulsa el juego
+          ['video', 'se-expo-reel.mp4', 'w-tall', 'se-expo-reel-poster.jpg'],
+          ['se-juego-1.jpg', 'w-sq'],
+          ['se-juego-2.jpg', 'w-sq'],
+          ['se-juego-3.jpg', 'w-sq'],
+          ['se-juego-4.jpg', 'w-sq'],
+          // control inteligente + QED-2
+          ['video', 'se-trc.mp4', 'w-v', 'se-trc-poster.jpg'],
+          ['se-qed-anotacion.jpg', 'w-v'],
+          ['se-qed-onepager.jpg', 'w-v'],
+          // HVAC, QED-2 y Expo Pack
+          ['se-hvac-1.jpg', 'w-sq'],
+          ['se-hvac-2.jpg', 'w-sq'],
+          ['se-expo-story.jpg', 'w-tall'],
+          ['se-qed-auto.jpg', 'w-sq'],
+          ['se-expo-post.jpg', 'w-sq'],
+          ['se-trc-linkedin.jpg', 'w-full'],
         ],
       }],
     ],
@@ -327,7 +332,7 @@ function renderWall(p, w) {
         <h3>${w.title}</h3>
         <p>${w.text}</p>
       </header>
-      <div class="case__wall-cols">
+      <div class="case__wall-grid">
         ${w.items.map(item => renderItem(p, item)).join('').replaceAll(' loading="lazy"', '')}
       </div>
     </section>`;
