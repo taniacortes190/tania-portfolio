@@ -333,7 +333,7 @@ body.menu-open .nav { color: var(--white); background: transparent; backdrop-fil
 .case__text { font-size: 17px; line-height: 1.6; margin: 0; }
 .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .case__gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-.case__gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+.case__gallery img, .case__gallery video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: rgba(43, 39, 48, .06); }
 .g-12 { grid-column: span 12; }
 .g-8 { grid-column: span 8; }
 .g-7 { grid-column: span 7; }
@@ -818,4 +818,30 @@ html { overflow-x: clip; }
   letter-spacing: .22em; text-transform: uppercase; color: var(--ink);
   text-align: right;   /* en dos líneas (TANIA / CORTÉS), alineadas contra la f */
   white-space: nowrap;
+}
+
+/* ---------- Caso de estudio: bloque "Sobre el proyecto" ---------- */
+.case__story {
+  grid-column: span 12;
+  padding: clamp(40px, 6vw, 88px) 0 clamp(32px, 5vw, 72px);
+  border-bottom: 1px solid rgba(43, 39, 48, .14);
+  margin-bottom: clamp(8px, 2vw, 24px);
+}
+.case__story-eyebrow { color: var(--melon); margin: 0 0 clamp(20px, 3vw, 36px); }
+.case__story-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+.case__story-item h3 {
+  margin: 0 0 12px; font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; color: var(--ink);
+}
+.case__story-item p { margin: 0; font-size: 16px; line-height: 1.65; max-width: 38ch; }
+/* recuadro de texto pendiente: solo aparece en la vista previa local */
+.case__todo {
+  padding: 18px 20px; border: 1.5px dashed rgba(43, 39, 48, .3); border-radius: 14px;
+  color: var(--grey); font-size: 14px !important;
+}
+@media (max-width: 900px) {
+  .case__story-grid { grid-template-columns: 1fr; }
 }

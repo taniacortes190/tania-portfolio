@@ -5,8 +5,18 @@ const PROJECTS = {
     sub: 'bebida vegetal',
     tags: ['Dirección de arte', 'Ilustración', 'Motion'],
     text: 'GÜD es una marca mexicana de productos y bebidas de origen vegetal. Su propuesta se centra en ofrecer alternativas accesibles y deliciosas para el día a día, promoviendo una alimentación más consciente sin renunciar al sabor ni a la practicidad.',
+    // Descripción del caso de estudio. Los textos vacíos se ocultan en la web publicada;
+    // en la vista previa local se ven como un recuadro "pendiente" para saber qué falta.
+    story: [
+      { label: 'El reto', text: '' },
+      { label: 'La idea', text: '' },
+      { label: 'El resultado', text: '' },
+    ],
+    // Galería: [imagen, columnas] · ['video', archivo, columnas, póster opcional]
+    //          ['quote', texto] · ['story'] marca dónde va la descripción
     gallery: [
       ['gud-hero.jpg', 'g-12'],
+      ['story'],
       ['gud-social.jpg', 'g-12'],
       ['quote', 'Como dirección creativa fue muy importante resaltar el espíritu de marca y sus atributos, experimentando desde ilustración, creación de personaje y animación.'],
       ['gud-hotcakes.jpg', 'g-8'],
@@ -108,14 +118,40 @@ const panel = document.querySelector('.panel');
 const panelInner = panel.querySelector('.panel__inner');
 const panelContent = panel.querySelector('.panel__content');
 
+// En la vista previa local se marcan los textos que faltan; en la web publicada se ocultan
+const IS_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderStory(p) {
+  const items = (p.story || []).filter(s => s.text || IS_LOCAL);
+  if (!items.length) return '';
+  return `
+    <section class="case__story" aria-label="Sobre el proyecto">
+      <p class="eyebrow case__story-eyebrow">Sobre el proyecto</p>
+      <div class="case__story-grid">${items.map(s => `
+        <div class="case__story-item">
+          <h3>${s.label}</h3>
+          ${s.text ? `<p>${s.text}</p>` : `<p class="case__todo">Texto pendiente</p>`}
+        </div>`).join('')}
+      </div>
+    </section>`;
+}
+
+function renderItem(p, [kind, a, b, c]) {
+  if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
+  if (kind === 'story') return renderStory(p);
+  if (kind === 'video') {
+    // en silencio y en bucle; con "reducir movimiento" no arranca solo y muestra controles
+    const play = REDUCED_MOTION ? 'controls' : 'autoplay loop';
+    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="metadata" aria-label="${p.title}"></video>`;
+  }
+  return `<img class="${a}" src="img/${kind}" alt="${p.title}" loading="lazy">`;
+}
+
 function renderProject(key) {
   const p = PROJECTS[key];
   const next = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
-  const gallery = p.gallery.map(([src, cls]) =>
-    src === 'quote'
-      ? `<p class="case__quote">“${cls}”</p>`
-      : `<img class="${cls}" src="img/${src}" alt="${p.title}" loading="lazy">`
-  ).join('');
+  const gallery = p.gallery.map(item => renderItem(p, item)).join('');
   panelContent.innerHTML = `
     <div class="case__head">
       <div>

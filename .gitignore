@@ -2,6 +2,9 @@
 FireShot Capture *.png
 /*.jpg
 
+# Material original en alta calidad (se optimiza antes de pasar a docs/img)
+material-gud/
+
 # Local Claude / MCP config
 .claude/
 .mcp.json
