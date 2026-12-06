@@ -15,7 +15,8 @@ const PROJECTS = {
     // Galería: [imagen, columnas] · ['video', archivo, columnas, póster opcional]
     //          ['quote', texto] · ['story', columnas] coloca la descripción junto a una imagen
     //          ['module', {...}] agrupa piezas bajo un título; dentro, el tamaño es
-    //          'm-w' (ancho completo), 'm-v' (vertical 4:5) o 'm-t' (vertical 9:16)
+    //          'm-w' (ancho completo), 'm-s' (cuadrado), 'm-v' (vertical 4:5) o 'm-t' (9:16);
+    //          cols: 2, 3 o 4 · wide: true pone el título arriba y las piezas a todo lo ancho
     gallery: [
       ['gud-hero.jpg', 'g-12'],
       ['story', 'g-5'],
@@ -39,21 +40,34 @@ const PROJECTS = {
         ],
       }],
       ['module', {
-        n: '03', title: 'Campañas en vídeo', cols: 3,
-        text: 'Piezas para redes: del teaser de café a la mesa navideña y el lanzamiento en Amazon.',
+        n: '03', title: 'Campañas en vídeo', cols: 4, wide: true,
+        text: 'Piezas para redes: del teaser de café a la mesa navideña, la activación de flores y el lanzamiento en Amazon.',
         items: [
           ['video', 'gud-teaser.mp4', 'm-t', 'gud-teaser-poster.jpg'],
           ['video', 'gud-navidad.mp4', 'm-t', 'gud-navidad-poster.jpg'],
+          ['video', 'gud-flores.mp4', 'm-t', 'gud-flores-poster.jpg'],
           ['video', 'gud-amazon.mp4', 'm-t', 'gud-amazon-poster.jpg'],
         ],
       }],
       ['module', {
-        n: '04', title: 'Redes y punto de venta', cols: 3,
-        text: 'La misma personalidad aplicada al feed, a carteles en cafeterías y a la fotografía de producto.',
+        n: '04', title: 'Redes sociales', cols: 3,
+        text: 'Un feed con humor y referencias propias: arte clásico, periódico, verano en la playa y producto a escala gigante.',
         items: [
-          ['gud-social.jpg', 'm-w'],
-          ['gud-poster.jpg', 'm-v'],
+          ['gud-post-miguel.jpg', 'm-s'],
+          ['gud-post-espresso.jpg', 'm-s'],
+          ['gud-post-news.jpg', 'm-s'],
+          ['gud-post-ciudad.jpg', 'm-s'],
+          ['video', 'gud-post-almendra.mp4', 'm-s', 'gud-post-almendra-poster.jpg'],
+          ['gud-post-verano.jpg', 'm-s'],
+        ],
+      }],
+      ['module', {
+        n: '05', title: 'Lifestyle y punto de venta', cols: 4, wide: true,
+        text: 'La misma personalidad en fotografía, animación sobre imagen real y carteles en cafeterías.',
+        items: [
           ['video', 'gud-times.mp4', 'm-v', 'gud-times-poster.jpg'],
+          ['gud-post-amor.jpg', 'm-v'],
+          ['gud-poster.jpg', 'm-v'],
           ['gud-naranja.jpg', 'm-v'],
         ],
       }],
@@ -169,13 +183,13 @@ function renderStory(p, cols = 'g-12') {
 
 function renderModule(p, m) {
   return `
-    <section class="case__module" aria-label="${m.title}">
+    <section class="case__module${m.wide ? ' case__module--wide' : ''}" aria-label="${m.title}">
       <header class="case__module-head">
         <span class="case__module-n">${m.n}</span>
         <h3>${m.title}</h3>
         <p>${m.text}</p>
       </header>
-      <div class="case__module-grid${m.cols === 3 ? ' case__module-grid--3' : ''}">
+      <div class="case__module-grid${m.cols > 2 ? ` case__module-grid--${m.cols}` : ''}">
         ${m.items.map(item => renderItem(p, item)).join('')}
       </div>
     </section>`;
