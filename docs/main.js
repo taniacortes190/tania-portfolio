@@ -5,27 +5,27 @@ const PROJECTS = {
     sub: 'bebida vegetal',
     tags: ['Dirección de arte', 'Ilustración', 'Motion'],
     text: 'GÜD es una marca mexicana de productos y bebidas de origen vegetal. Su propuesta se centra en ofrecer alternativas accesibles y deliciosas para el día a día, promoviendo una alimentación más consciente sin renunciar al sabor ni a la practicidad.',
-    // Descripción del caso de estudio. Los textos vacíos se ocultan en la web publicada;
-    // en la vista previa local se ven como un recuadro "pendiente" para saber qué falta.
-    story: [
-      { label: 'El reto', text: '' },
-      { label: 'La idea', text: '' },
-      { label: 'El resultado', text: '' },
-    ],
+    // Descripción del caso (texto provisional): una frase grande, un párrafo corto
+    // y una palabra que va cambiando entre las disciplinas del proyecto.
+    story: {
+      lead: 'Darle a lo <span style="white-space:nowrap">plant-based</span> una <em>personalidad</em> que se antoja.',
+      text: 'Desde la dirección creativa construimos el universo visual de GÜD: un estilo de ilustración propio, un personaje —Almendro— y piezas animadas que acompañan a la marca en redes, empaque y punto de venta.',
+      words: ['ilustración', 'personaje', 'animación', 'fotografía'],
+    },
     // Galería: [imagen, columnas] · ['video', archivo, columnas, póster opcional]
-    //          ['quote', texto] · ['story'] marca dónde va la descripción
+    //          ['quote', texto] · ['story', columnas] coloca la descripción junto a una imagen
     gallery: [
       ['gud-hero.jpg', 'g-12'],
-      ['story'],
+      ['story', 'g-5'],
+      ['gud-drink.jpg', 'g-7'],
       ['gud-social.jpg', 'g-12'],
       ['quote', 'Como dirección creativa fue muy importante resaltar el espíritu de marca y sus atributos, experimentando desde ilustración, creación de personaje y animación.'],
       ['gud-hotcakes.jpg', 'g-8'],
-      ['gud-lifestyle.jpg', 'g-4'],
-      ['gud-poster.jpg', 'g-6'],
-      ['gud-drink.jpg', 'g-6'],
+      ['gud-poster.jpg', 'g-4'],
       ['gud-loteria.jpg', 'g-12'],
-      ['gud-almendro.jpg', 'g-5'],
-      ['gud-cena.jpg', 'g-7'],
+      ['gud-almendro.jpg', 'g-4'],
+      ['gud-cena.jpg', 'g-4'],
+      ['gud-lifestyle.jpg', 'g-4'],
       ['gud-ilustra.jpg', 'g-5'],
       ['gud-naranja.jpg', 'g-7'],
     ],
@@ -118,28 +118,28 @@ const panel = document.querySelector('.panel');
 const panelInner = panel.querySelector('.panel__inner');
 const panelContent = panel.querySelector('.panel__content');
 
-// En la vista previa local se marcan los textos que faltan; en la web publicada se ocultan
-const IS_LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function renderStory(p) {
-  const items = (p.story || []).filter(s => s.text || IS_LOCAL);
-  if (!items.length) return '';
+function renderStory(p, cols = 'g-12') {
+  const st = p.story;
+  if (!st) return '';
+  const words = st.words || [];
   return `
-    <section class="case__story" aria-label="Sobre el proyecto">
+    <section class="case__story ${cols}" aria-label="Sobre el proyecto">
       <p class="eyebrow case__story-eyebrow">Sobre el proyecto</p>
-      <div class="case__story-grid">${items.map(s => `
-        <div class="case__story-item">
-          <h3>${s.label}</h3>
-          ${s.text ? `<p>${s.text}</p>` : `<p class="case__todo">Texto pendiente</p>`}
-        </div>`).join('')}
+      <p class="case__story-lead">${st.lead}</p>
+      <div class="case__story-body">
+        <p>${st.text}</p>
+        ${words.length ? `<p class="case__story-words">Hecho con
+          <span class="case__rotator" aria-label="${words.join(', ')}">${words.map((w, i) =>
+            `<span style="--i:${i}" aria-hidden="true">${w}</span>`).join('')}</span></p>` : ''}
       </div>
     </section>`;
 }
 
 function renderItem(p, [kind, a, b, c]) {
   if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
-  if (kind === 'story') return renderStory(p);
+  if (kind === 'story') return renderStory(p, a);
   if (kind === 'video') {
     // en silencio y en bucle; con "reducir movimiento" no arranca solo y muestra controles
     const play = REDUCED_MOTION ? 'controls' : 'autoplay loop';
