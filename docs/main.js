@@ -14,27 +14,50 @@ const PROJECTS = {
     },
     // Galería: [imagen, columnas] · ['video', archivo, columnas, póster opcional]
     //          ['quote', texto] · ['story', columnas] coloca la descripción junto a una imagen
+    //          ['module', {...}] agrupa piezas bajo un título; dentro, el tamaño es
+    //          'm-w' (ancho completo), 'm-v' (vertical 4:5) o 'm-t' (vertical 9:16)
     gallery: [
       ['gud-hero.jpg', 'g-12'],
       ['story', 'g-5'],
       ['gud-drink.jpg', 'g-7'],
-      ['gud-social.jpg', 'g-12'],
+      ['module', {
+        n: '01', title: 'Ilustración de producto',
+        text: 'Un estilo plano y cálido que convierte cada sabor en una escena cotidiana: desayunos, tardes en casa y lanzamientos.',
+        items: [
+          ['gud-hotcakes.jpg', 'm-w'],
+          ['gud-coco.jpg', 'm-v'],
+          ['gud-soya.jpg', 'm-v'],
+          ['gud-loteria.jpg', 'm-w'],
+        ],
+      }],
+      ['module', {
+        n: '02', title: 'Personaje',
+        text: 'Almendro nació en papel y terminó animado: un personaje para darle voz y humor a la marca.',
+        items: [
+          ['video', 'gud-proceso.mp4', 'm-v', 'gud-proceso-poster.jpg'],
+          ['video', 'gud-almendro.mp4', 'm-v', 'gud-almendro-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '03', title: 'Campañas en vídeo', cols: 3,
+        text: 'Piezas para redes: del teaser de café a la mesa navideña y el lanzamiento en Amazon.',
+        items: [
+          ['video', 'gud-teaser.mp4', 'm-t', 'gud-teaser-poster.jpg'],
+          ['video', 'gud-navidad.mp4', 'm-t', 'gud-navidad-poster.jpg'],
+          ['video', 'gud-amazon.mp4', 'm-t', 'gud-amazon-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '04', title: 'Redes y punto de venta', cols: 3,
+        text: 'La misma personalidad aplicada al feed, a carteles en cafeterías y a la fotografía de producto.',
+        items: [
+          ['gud-social.jpg', 'm-w'],
+          ['gud-poster.jpg', 'm-v'],
+          ['video', 'gud-times.mp4', 'm-v', 'gud-times-poster.jpg'],
+          ['gud-naranja.jpg', 'm-v'],
+        ],
+      }],
       ['quote', 'Como dirección creativa fue muy importante resaltar el espíritu de marca y sus atributos, experimentando desde ilustración, creación de personaje y animación.'],
-      // ilustración de producto
-      ['gud-hotcakes.jpg', 'g-8'],
-      ['gud-poster.jpg', 'g-4'],
-      ['gud-coco.jpg', 'g-6'],
-      ['gud-soya.jpg', 'g-6'],
-      ['gud-loteria.jpg', 'g-12'],
-      // personaje: del boceto a Almendro
-      ['video', 'gud-proceso.mp4', 'g-5', 'gud-proceso-poster.jpg'],
-      ['video', 'gud-almendro.mp4', 'g-7', 'gud-almendro-poster.jpg'],
-      // campañas en vídeo
-      ['video', 'gud-teaser.mp4', 'g-4', 'gud-teaser-poster.jpg'],
-      ['video', 'gud-navidad.mp4', 'g-4', 'gud-navidad-poster.jpg'],
-      ['video', 'gud-amazon.mp4', 'g-4', 'gud-amazon-poster.jpg'],
-      ['video', 'gud-times.mp4', 'g-5', 'gud-times-poster.jpg'],
-      ['gud-naranja.jpg', 'g-7'],
     ],
   },
   smirnoff: {
@@ -144,7 +167,22 @@ function renderStory(p, cols = 'g-12') {
     </section>`;
 }
 
+function renderModule(p, m) {
+  return `
+    <section class="case__module" aria-label="${m.title}">
+      <header class="case__module-head">
+        <span class="case__module-n">${m.n}</span>
+        <h3>${m.title}</h3>
+        <p>${m.text}</p>
+      </header>
+      <div class="case__module-grid${m.cols === 3 ? ' case__module-grid--3' : ''}">
+        ${m.items.map(item => renderItem(p, item)).join('')}
+      </div>
+    </section>`;
+}
+
 function renderItem(p, [kind, a, b, c]) {
+  if (kind === 'module') return renderModule(p, a);
   if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
   if (kind === 'story') return renderStory(p, a);
   if (kind === 'video') {

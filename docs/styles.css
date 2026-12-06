@@ -867,3 +867,48 @@ html { overflow-x: clip; }
   .case__story { padding: 24px 0 8px; gap: 24px; }
   .case__story-lead { max-width: 16ch; }
 }
+
+/* ---------- Caso de estudio: módulos ----------
+   Cada grupo de piezas lleva número, título y una línea de texto a la izquierda
+   (fija mientras se recorre el grupo) y las imágenes/vídeos en 2 o 3 columnas. */
+.case__module {
+  grid-column: span 12;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;
+  margin-top: clamp(40px, 6vw, 96px); padding-top: clamp(20px, 2.5vw, 32px);
+  border-top: 1px solid rgba(43, 39, 48, .14);
+}
+.case__module-head {
+  grid-column: span 4; align-self: start;
+  position: sticky; top: 32px; padding-right: clamp(8px, 2vw, 40px);
+}
+.case__module-n {
+  display: block; margin-bottom: 10px;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(36px, 4vw, 56px); line-height: 1; color: var(--peri-deep);
+}
+.case__module-head h3 {
+  margin: 0 0 12px; font-size: clamp(22px, 2vw, 30px); font-weight: 500;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+}
+.case__module-head p { margin: 0; font-size: 15px; line-height: 1.6; max-width: 32ch; color: var(--grey); }
+.case__module-grid {
+  grid-column: span 8;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start;
+}
+.case__module-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case__module-grid > img, .case__module-grid > video { height: auto; }
+.case__module-grid > .m-w { grid-column: 1 / -1; }
+.case__module-grid > .m-v { aspect-ratio: 4 / 5; }
+.case__module-grid > .m-t { aspect-ratio: 9 / 16; }
+@media (max-width: 900px) {
+  .case__module-head { grid-column: span 12; position: static; padding: 0 0 8px; }
+  .case__module-head p { max-width: 46ch; }
+  .case__module-grid { grid-column: span 12; gap: 10px; }
+  /* en móvil los grupos de 3 se deslizan de lado en vez de alargar la página */
+  .case__module-grid--3 {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .case__module-grid--3 > * { flex: 0 0 62%; min-width: 0; scroll-snap-align: start; }
+  .case__module-grid--3 > .m-w { flex-basis: 100%; }
+}
