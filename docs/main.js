@@ -95,49 +95,31 @@ const PROJECTS = {
       ['se-kv.jpg', 'g-12'],
       ['story', 'g-6'],
       ['se-100-anos.jpg', 'g-6'],
-      ['module', {
-        n: '01', title: 'Industria de bebidas', cols: 4, wide: true,
-        text: 'Carrusel para redes: tres razones por las que la industria no se detiene en temporada alta.',
+      // Todas las piezas juntas, sin dividir por campaña: lo que importa es la continuidad
+      ['wall', {
+        title: 'Un mismo lenguaje',
+        text: 'Distintas campañas —industria, eventos, lanzamientos— con un sistema constante: el verde de marca, fotografía real y mensajes cortos con intención.',
         items: [
-          ['se-bebidas-1.jpg', 'm-s'],
-          ['se-bebidas-2.jpg', 'm-s'],
-          ['se-bebidas-3.jpg', 'm-s'],
-          ['se-bebidas-4.jpg', 'm-s'],
-        ],
-      }],
-      ['module', {
-        n: '02', title: 'La energía que impulsa el juego',
-        text: 'Una campaña de temporada futbolera que conecta la celebración con la continuidad del suministro.',
-        items: [
-          ['se-juego-1.jpg', 'm-s'],
-          ['se-juego-2.jpg', 'm-s'],
-          ['se-juego-3.jpg', 'm-s'],
-          ['se-juego-4.jpg', 'm-s'],
-        ],
-      }],
-      ['module', {
-        n: '03', title: 'QED-2',
-        text: 'Lanzamiento de tableros: post para redes y one pager de venta con los beneficios del producto.',
-        items: [
-          ['se-qed-anotacion.jpg', 'm-v'],
-          ['se-qed-onepager.jpg', 'm-v'],
-        ],
-      }],
-      ['module', {
-        n: '04', title: 'Expo Pack', cols: 3, wide: true,
-        text: 'Invitación al stand en reel, story y post: robótica colaborativa y escalabilidad sin paros.',
-        items: [
-          ['video', 'se-expo-reel.mp4', 'm-t', 'se-expo-reel-poster.jpg'],
-          ['se-expo-story.jpg', 'm-t'],
-          ['se-expo-post.jpg', 'm-s'],
-        ],
-      }],
-      ['module', {
-        n: '05', title: 'Control inteligente',
-        text: 'El controlador de habitación con IA, presentado en animación para Instagram y en formato para LinkedIn.',
-        items: [
-          ['video', 'se-trc.mp4', 'm-v', 'se-trc-poster.jpg'],
-          ['se-trc-linkedin.jpg', 'm-n'],
+          ['video', 'se-ahr-story.mp4', '', 'se-ahr-story-poster.jpg'],
+          ['se-bebidas-1.jpg'],
+          ['se-hvac-1.jpg'],
+          ['se-qed-anotacion.jpg'],
+          ['video', 'se-trc.mp4', '', 'se-trc-poster.jpg'],
+          ['se-juego-1.jpg'],
+          ['se-expo-post.jpg'],
+          ['se-hvac-2.jpg'],
+          ['se-qed-onepager.jpg'],
+          ['se-bebidas-2.jpg'],
+          ['se-juego-4.jpg'],
+          ['video', 'se-expo-reel.mp4', '', 'se-expo-reel-poster.jpg'],
+          ['se-qed-auto.jpg'],
+          ['se-bebidas-3.jpg'],
+          ['se-ahr-post.jpg'],
+          ['se-juego-2.jpg'],
+          ['se-trc-linkedin.jpg'],
+          ['se-expo-story.jpg'],
+          ['se-bebidas-4.jpg'],
+          ['se-juego-3.jpg'],
         ],
       }],
     ],
@@ -337,21 +319,36 @@ function renderModule(p, m) {
     </section>`;
 }
 
+// Muro: todas las piezas en columnas, cada una con su proporción original
+function renderWall(p, w) {
+  return `
+    <section class="case__module case__module--wide case__wall" aria-label="${w.title}">
+      <header class="case__module-head">
+        <h3>${w.title}</h3>
+        <p>${w.text}</p>
+      </header>
+      <div class="case__wall-cols">
+        ${w.items.map(item => renderItem(p, item)).join('').replaceAll(' loading="lazy"', '')}
+      </div>
+    </section>`;
+}
+
 function renderItem(p, [kind, a, b, c]) {
   if (kind === 'module') return renderModule(p, a);
+  if (kind === 'wall') return renderWall(p, a);
   if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
   if (kind === 'story') return renderStory(p, a);
   if (kind === 'video') {
     // en silencio y en bucle; se reproduce solo mientras está en pantalla (ver watchVideos).
     // Con "reducir movimiento" no arranca solo y muestra controles
     const play = REDUCED_MOTION ? 'controls' : 'data-autoplay loop';
-    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="none" aria-label="${p.title}"></video>`;
+    return `<video${b ? ` class="${b}"` : ''} src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="none" aria-label="${p.title}"></video>`;
   }
   if (kind === 'film') {
     // vídeo largo con sonido: no arranca solo, se ve con controles
     return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} controls playsinline preload="none" aria-label="${p.title}"></video>`;
   }
-  return `<img class="${a}" src="img/${kind}" alt="${p.title}" loading="lazy">`;
+  return `<img${a ? ` class="${a}"` : ''} src="img/${kind}" alt="${p.title}" loading="lazy">`;
 }
 
 function renderProject(key) {
