@@ -80,6 +80,68 @@ const PROJECTS = {
       }],
     ],
   },
+  schneider: {
+    title: 'Schneider Electric',
+    sub: 'energía que impulsa',
+    tags: ['Dirección de arte', 'Contenido digital', 'B2B'],
+    text: 'Contenido para redes y piezas de producto para Schneider Electric: campañas para la industria, lanzamientos, eventos y materiales de venta, siempre dentro del sistema visual de la marca.',
+    // Descripción provisional
+    story: {
+      lead: 'Hacer que la ingeniería se sienta <em>cercana</em>.',
+      text: 'Traducimos productos técnicos —tableros, controladores, robótica— en historias visuales para redes y ventas: personas reales, mensajes cortos y el verde de la marca como hilo conductor.',
+      words: ['industria', 'producto', 'eventos', 'motion'],
+    },
+    gallery: [
+      ['se-kv.jpg', 'g-12'],
+      ['story', 'g-6'],
+      ['se-100-anos.jpg', 'g-6'],
+      ['module', {
+        n: '01', title: 'Industria de bebidas', cols: 4, wide: true,
+        text: 'Carrusel para redes: tres razones por las que la industria no se detiene en temporada alta.',
+        items: [
+          ['se-bebidas-1.jpg', 'm-s'],
+          ['se-bebidas-2.jpg', 'm-s'],
+          ['se-bebidas-3.jpg', 'm-s'],
+          ['se-bebidas-4.jpg', 'm-s'],
+        ],
+      }],
+      ['module', {
+        n: '02', title: 'La energía que impulsa el juego',
+        text: 'Una campaña de temporada futbolera que conecta la celebración con la continuidad del suministro.',
+        items: [
+          ['se-juego-1.jpg', 'm-s'],
+          ['se-juego-2.jpg', 'm-s'],
+          ['se-juego-3.jpg', 'm-s'],
+          ['se-juego-4.jpg', 'm-s'],
+        ],
+      }],
+      ['module', {
+        n: '03', title: 'QED-2',
+        text: 'Lanzamiento de tableros: post para redes y one pager de venta con los beneficios del producto.',
+        items: [
+          ['se-qed-anotacion.jpg', 'm-v'],
+          ['se-qed-onepager.jpg', 'm-v'],
+        ],
+      }],
+      ['module', {
+        n: '04', title: 'Expo Pack', cols: 3, wide: true,
+        text: 'Invitación al stand en reel, story y post: robótica colaborativa y escalabilidad sin paros.',
+        items: [
+          ['video', 'se-expo-reel.mp4', 'm-t', 'se-expo-reel-poster.jpg'],
+          ['se-expo-story.jpg', 'm-t'],
+          ['se-expo-post.jpg', 'm-s'],
+        ],
+      }],
+      ['module', {
+        n: '05', title: 'Control inteligente',
+        text: 'El controlador de habitación con IA, presentado en animación para Instagram y en formato para LinkedIn.',
+        items: [
+          ['video', 'se-trc.mp4', 'm-v', 'se-trc-poster.jpg'],
+          ['se-trc-linkedin.jpg', 'm-n'],
+        ],
+      }],
+    ],
+  },
   gud: {
     title: 'GÜD',
     sub: 'bebida vegetal',

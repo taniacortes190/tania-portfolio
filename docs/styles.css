@@ -851,7 +851,7 @@ html { overflow-x: clip; }
   animation-delay: calc(var(--i) * 2.5s);
 }
 /* la imagen que acompaña al texto se recorta cuadrada para que el bloque no se alargue */
-.case__story + img, .case__story + video { aspect-ratio: 1 / 1; height: auto; }
+.case__story + .g-7 { aspect-ratio: 1 / 1; height: auto; }
 @keyframes rotar {
   0%   { opacity: 0; transform: translateY(100%); }
   5%   { opacity: 1; transform: translateY(0); }
@@ -908,6 +908,8 @@ html { overflow-x: clip; }
 .case__module-grid > .m-w { grid-column: 1 / -1; }
 .case__module-grid > .m-v { aspect-ratio: 4 / 5; }
 .case__module-grid > .m-s { aspect-ratio: 1 / 1; }
+/* junto a piezas más altas, los cuadrados y las piezas horizontales ('m-n') se centran */
+.case__module-grid > .m-s, .case__module-grid > .m-n { align-self: center; }
 .case__module-grid > .m-t { aspect-ratio: 9 / 16; }
 @media (max-width: 900px) {
   .case__module-head { grid-column: span 12; position: static; padding: 0 0 8px; }
