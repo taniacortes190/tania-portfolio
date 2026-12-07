@@ -5,19 +5,73 @@ const PROJECTS = {
     sub: 'bebida vegetal',
     tags: ['Dirección de arte', 'Ilustración', 'Motion'],
     text: 'GÜD es una marca mexicana de productos y bebidas de origen vegetal. Su propuesta se centra en ofrecer alternativas accesibles y deliciosas para el día a día, promoviendo una alimentación más consciente sin renunciar al sabor ni a la practicidad.',
+    // Descripción del caso (texto provisional): una frase grande, un párrafo corto
+    // y una palabra que va cambiando entre las disciplinas del proyecto.
+    story: {
+      lead: 'Darle a lo <span style="white-space:nowrap">plant-based</span> una <em>personalidad</em> que se antoja.',
+      text: 'Desde la dirección creativa construimos el universo visual de GÜD: un estilo de ilustración propio, un personaje —Almendro— y piezas animadas que acompañan a la marca en redes, empaque y punto de venta.',
+      words: ['ilustración', 'personaje', 'animación', 'fotografía'],
+    },
+    // Galería: [imagen, columnas] · ['video', archivo, columnas, póster opcional]
+    //          ['quote', texto] · ['story', columnas] coloca la descripción junto a una imagen
+    //          ['module', {...}] agrupa piezas bajo un título; dentro, el tamaño es
+    //          'm-w' (ancho completo), 'm-s' (cuadrado), 'm-v' (vertical 4:5) o 'm-t' (9:16);
+    //          cols: 2, 3 o 4 · wide: true pone el título arriba y las piezas a todo lo ancho
     gallery: [
       ['gud-hero.jpg', 'g-12'],
-      ['gud-social.jpg', 'g-12'],
+      ['story', 'g-5'],
+      ['gud-drink.jpg', 'g-7'],
+      ['module', {
+        n: '01', title: 'Ilustración de producto',
+        text: 'Un estilo plano y cálido que convierte cada sabor en una escena cotidiana: desayunos, tardes en casa y lanzamientos.',
+        items: [
+          ['gud-hotcakes.jpg', 'm-w'],
+          ['gud-coco.jpg', 'm-v'],
+          ['gud-soya.jpg', 'm-v'],
+          ['gud-loteria.jpg', 'm-w'],
+        ],
+      }],
+      ['module', {
+        n: '02', title: 'Personaje',
+        text: 'Almendro nació en papel y terminó animado: un personaje para darle voz y humor a la marca.',
+        items: [
+          ['video', 'gud-proceso.mp4', 'm-v', 'gud-proceso-poster.jpg'],
+          ['video', 'gud-almendro.mp4', 'm-v', 'gud-almendro-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '03', title: 'Campañas en vídeo', cols: 4, wide: true,
+        text: 'Piezas para redes: del teaser de café a la mesa navideña, la activación de flores y el lanzamiento en Amazon.',
+        items: [
+          ['video', 'gud-teaser.mp4', 'm-t', 'gud-teaser-poster.jpg'],
+          ['video', 'gud-navidad.mp4', 'm-t', 'gud-navidad-poster.jpg'],
+          ['video', 'gud-flores.mp4', 'm-t', 'gud-flores-poster.jpg'],
+          ['video', 'gud-amazon.mp4', 'm-t', 'gud-amazon-poster.jpg'],
+        ],
+      }],
+      ['module', {
+        n: '04', title: 'Redes sociales', cols: 3,
+        text: 'Un feed con humor y referencias propias: arte clásico, periódico, verano en la playa y producto a escala gigante.',
+        items: [
+          ['gud-post-miguel.jpg', 'm-s'],
+          ['gud-post-espresso.jpg', 'm-s'],
+          ['gud-post-news.jpg', 'm-s'],
+          ['gud-post-ciudad.jpg', 'm-s'],
+          ['video', 'gud-post-almendra.mp4', 'm-s', 'gud-post-almendra-poster.jpg'],
+          ['gud-post-verano.jpg', 'm-s'],
+        ],
+      }],
+      ['module', {
+        n: '05', title: 'Lifestyle y punto de venta', cols: 4, wide: true,
+        text: 'La misma personalidad en fotografía, animación sobre imagen real y carteles en cafeterías.',
+        items: [
+          ['video', 'gud-times.mp4', 'm-v', 'gud-times-poster.jpg'],
+          ['gud-post-amor.jpg', 'm-v'],
+          ['gud-poster.jpg', 'm-v'],
+          ['gud-naranja.jpg', 'm-v'],
+        ],
+      }],
       ['quote', 'Como dirección creativa fue muy importante resaltar el espíritu de marca y sus atributos, experimentando desde ilustración, creación de personaje y animación.'],
-      ['gud-hotcakes.jpg', 'g-8'],
-      ['gud-lifestyle.jpg', 'g-4'],
-      ['gud-poster.jpg', 'g-6'],
-      ['gud-drink.jpg', 'g-6'],
-      ['gud-loteria.jpg', 'g-12'],
-      ['gud-almendro.jpg', 'g-5'],
-      ['gud-cena.jpg', 'g-7'],
-      ['gud-ilustra.jpg', 'g-5'],
-      ['gud-naranja.jpg', 'g-7'],
     ],
   },
   smirnoff: {
@@ -108,14 +162,55 @@ const panel = document.querySelector('.panel');
 const panelInner = panel.querySelector('.panel__inner');
 const panelContent = panel.querySelector('.panel__content');
 
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderStory(p, cols = 'g-12') {
+  const st = p.story;
+  if (!st) return '';
+  const words = st.words || [];
+  return `
+    <section class="case__story ${cols}" aria-label="Sobre el proyecto">
+      <p class="eyebrow case__story-eyebrow">Sobre el proyecto</p>
+      <p class="case__story-lead">${st.lead}</p>
+      <div class="case__story-body">
+        <p>${st.text}</p>
+        ${words.length ? `<p class="case__story-words">Hecho con
+          <span class="case__rotator" aria-label="${words.join(', ')}">${words.map((w, i) =>
+            `<span style="--i:${i}" aria-hidden="true">${w}</span>`).join('')}</span></p>` : ''}
+      </div>
+    </section>`;
+}
+
+function renderModule(p, m) {
+  return `
+    <section class="case__module${m.wide ? ' case__module--wide' : ''}" aria-label="${m.title}">
+      <header class="case__module-head">
+        <span class="case__module-n">${m.n}</span>
+        <h3>${m.title}</h3>
+        <p>${m.text}</p>
+      </header>
+      <div class="case__module-grid${m.cols > 2 ? ` case__module-grid--${m.cols}` : ''}">
+        ${m.items.map(item => renderItem(p, item)).join('')}
+      </div>
+    </section>`;
+}
+
+function renderItem(p, [kind, a, b, c]) {
+  if (kind === 'module') return renderModule(p, a);
+  if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
+  if (kind === 'story') return renderStory(p, a);
+  if (kind === 'video') {
+    // en silencio y en bucle; con "reducir movimiento" no arranca solo y muestra controles
+    const play = REDUCED_MOTION ? 'controls' : 'autoplay loop';
+    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="metadata" aria-label="${p.title}"></video>`;
+  }
+  return `<img class="${a}" src="img/${kind}" alt="${p.title}" loading="lazy">`;
+}
+
 function renderProject(key) {
   const p = PROJECTS[key];
   const next = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
-  const gallery = p.gallery.map(([src, cls]) =>
-    src === 'quote'
-      ? `<p class="case__quote">“${cls}”</p>`
-      : `<img class="${cls}" src="img/${src}" alt="${p.title}" loading="lazy">`
-  ).join('');
+  const gallery = p.gallery.map(item => renderItem(p, item)).join('');
   panelContent.innerHTML = `
     <div class="case__head">
       <div>

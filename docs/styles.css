@@ -333,7 +333,7 @@ body.menu-open .nav { color: var(--white); background: transparent; backdrop-fil
 .case__text { font-size: 17px; line-height: 1.6; margin: 0; }
 .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .case__gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-.case__gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+.case__gallery img, .case__gallery video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: rgba(43, 39, 48, .06); }
 .g-12 { grid-column: span 12; }
 .g-8 { grid-column: span 8; }
 .g-7 { grid-column: span 7; }
@@ -818,4 +818,106 @@ html { overflow-x: clip; }
   letter-spacing: .22em; text-transform: uppercase; color: var(--ink);
   text-align: right;   /* en dos líneas (TANIA / CORTÉS), alineadas contra la f */
   white-space: nowrap;
+}
+
+/* ---------- Caso de estudio: bloque "Sobre el proyecto" ----------
+   Va dentro de la galería, junto a una imagen: frase grande arriba,
+   párrafo corto abajo y una palabra que cambia entre disciplinas. */
+.case__story {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: clamp(8px, 1.5vw, 20px) clamp(4px, 1vw, 16px) clamp(8px, 1.5vw, 20px) 0;
+}
+.case__story-eyebrow { color: var(--melon); margin: 0; }
+.case__story-lead {
+  margin: 0; font-size: clamp(30px, 3.4vw, 50px); font-weight: 500;
+  line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); max-width: 13ch;
+}
+.case__story-lead em {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  letter-spacing: -0.01em; color: var(--peri-deep);
+}
+.case__story-body p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 40ch; }
+.case__story-body .case__story-words {
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(43, 39, 48, .14);
+  display: flex; align-items: center; gap: .45em; font-size: 15px;
+}
+.case__rotator { position: relative; display: inline-block; height: 1.9em; overflow: hidden; flex: 1; }
+.case__rotator span {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.5em; line-height: 1.2;
+  color: var(--peri-deep);
+  opacity: 0; transform: translateY(100%);
+  animation: rotar 10s cubic-bezier(.6, 0, .2, 1) infinite;
+  animation-delay: calc(var(--i) * 2.5s);
+}
+/* la imagen que acompaña al texto se recorta cuadrada para que el bloque no se alargue */
+.case__story + img, .case__story + video { aspect-ratio: 1 / 1; height: auto; }
+@keyframes rotar {
+  0%   { opacity: 0; transform: translateY(100%); }
+  5%   { opacity: 1; transform: translateY(0); }
+  22%  { opacity: 1; transform: translateY(0); }
+  27%  { opacity: 0; transform: translateY(-100%); }
+  100% { opacity: 0; transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case__rotator span { animation: none; }
+  .case__rotator span:first-child { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+  .case__story { padding: 24px 0 8px; gap: 24px; }
+  .case__story-lead { max-width: 16ch; }
+}
+
+/* ---------- Caso de estudio: módulos ----------
+   Cada grupo de piezas lleva número, título y una línea de texto a la izquierda
+   (fija mientras se recorre el grupo) y las imágenes/vídeos en 2 o 3 columnas. */
+.case__module {
+  grid-column: span 12;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;
+  margin-top: clamp(40px, 6vw, 96px); padding-top: clamp(20px, 2.5vw, 32px);
+  border-top: 1px solid rgba(43, 39, 48, .14);
+}
+.case__module-head {
+  grid-column: span 4; align-self: start;
+  position: sticky; top: 32px; padding-right: clamp(8px, 2vw, 40px);
+}
+.case__module-n {
+  display: block; margin-bottom: 10px;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(36px, 4vw, 56px); line-height: 1; color: var(--peri-deep);
+}
+.case__module-head h3 {
+  margin: 0 0 12px; font-size: clamp(22px, 2vw, 30px); font-weight: 500;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+}
+.case__module-head p { margin: 0; font-size: 15px; line-height: 1.6; max-width: 32ch; color: var(--grey); }
+.case__module-grid {
+  grid-column: span 8;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start;
+}
+.case__module-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case__module-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* variante ancha: título y texto en una fila arriba, piezas a todo lo ancho */
+.case__module--wide .case__module-head {
+  grid-column: span 12; position: static; padding: 0 0 8px;
+  display: grid; grid-template-columns: 4fr 8fr; column-gap: 16px; align-items: end;
+}
+.case__module--wide .case__module-head p { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.case__module--wide .case__module-grid { grid-column: span 12; }
+.case__module-grid > img, .case__module-grid > video { height: auto; }
+.case__module-grid > .m-w { grid-column: 1 / -1; }
+.case__module-grid > .m-v { aspect-ratio: 4 / 5; }
+.case__module-grid > .m-s { aspect-ratio: 1 / 1; }
+.case__module-grid > .m-t { aspect-ratio: 9 / 16; }
+@media (max-width: 900px) {
+  .case__module-head { grid-column: span 12; position: static; padding: 0 0 8px; }
+  .case__module-head p { max-width: 46ch; }
+  .case__module-grid { grid-column: span 12; gap: 10px; }
+  /* en móvil los grupos de 3 se deslizan de lado en vez de alargar la página */
+  .case__module--wide .case__module-head { display: block; }
+  .case__module-grid--3, .case__module-grid--4 {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .case__module-grid--3 > *, .case__module-grid--4 > * { flex: 0 0 62%; min-width: 0; scroll-snap-align: start; }
 }
