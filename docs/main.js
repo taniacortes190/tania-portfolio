@@ -80,6 +80,55 @@ const PROJECTS = {
       }],
     ],
   },
+  schneider: {
+    title: 'Schneider Electric',
+    sub: 'energía que impulsa',
+    tags: ['Dirección de arte', 'Contenido digital', 'B2B'],
+    text: 'Contenido para redes y piezas de producto para Schneider Electric: campañas para la industria, lanzamientos, eventos y materiales de venta, siempre dentro del sistema visual de la marca.',
+    // Descripción provisional
+    story: {
+      lead: 'Hacer que la ingeniería se sienta <em>cercana</em>.',
+      text: 'Traducimos productos técnicos —tableros, controladores, robótica— en historias visuales para redes y ventas: personas reales, mensajes cortos y el verde de la marca como hilo conductor.',
+      words: ['industria', 'producto', 'eventos', 'motion'],
+    },
+    gallery: [
+      ['se-kv.jpg', 'g-12'],
+      ['story', 'g-4'],
+      ['se-100-anos.jpg', 'g-4'],
+      ['se-ahr-post.jpg', 'g-4'],
+      // Todas las piezas en una sola composición de 3 columnas, sin dividir por campaña.
+      // 'w-sq' cuadrado · 'w-v' vertical 4:5 · 'w-tall' ocupa dos filas · 'w-full' todo el ancho
+      ['wall', {
+        title: 'Un mismo lenguaje',
+        text: 'Distintas campañas —industria, eventos, lanzamientos— con un sistema constante: el verde de marca, fotografía real y mensajes cortos con intención.',
+        items: [
+          // carrusel industria de bebidas + story AHR Expo
+          ['se-bebidas-1.jpg', 'w-sq'],
+          ['se-bebidas-2.jpg', 'w-sq'],
+          ['video', 'se-ahr-story.mp4', 'w-tall', 'se-ahr-story-poster.jpg'],
+          ['se-bebidas-3.jpg', 'w-sq'],
+          ['se-bebidas-4.jpg', 'w-sq'],
+          // reel Expo Pack + carrusel La energía que impulsa el juego
+          ['video', 'se-expo-reel.mp4', 'w-tall', 'se-expo-reel-poster.jpg'],
+          ['se-juego-1.jpg', 'w-sq'],
+          ['se-juego-2.jpg', 'w-sq'],
+          ['se-juego-3.jpg', 'w-sq'],
+          ['se-juego-4.jpg', 'w-sq'],
+          // control inteligente + QED-2
+          ['video', 'se-trc.mp4', 'w-v', 'se-trc-poster.jpg'],
+          ['se-qed-anotacion.jpg', 'w-v'],
+          ['se-qed-onepager.jpg', 'w-v'],
+          // HVAC, QED-2 y Expo Pack
+          ['se-hvac-1.jpg', 'w-sq'],
+          ['se-hvac-2.jpg', 'w-sq'],
+          ['se-expo-story.jpg', 'w-tall'],
+          ['se-qed-auto.jpg', 'w-sq'],
+          ['se-expo-post.jpg', 'w-sq'],
+          ['se-trc-linkedin.jpg', 'w-full'],
+        ],
+      }],
+    ],
+  },
   gud: {
     title: 'GÜD',
     sub: 'bebida vegetal',
@@ -275,21 +324,36 @@ function renderModule(p, m) {
     </section>`;
 }
 
+// Muro: todas las piezas en columnas, cada una con su proporción original
+function renderWall(p, w) {
+  return `
+    <section class="case__module case__module--wide case__wall" aria-label="${w.title}">
+      <header class="case__module-head">
+        <h3>${w.title}</h3>
+        <p>${w.text}</p>
+      </header>
+      <div class="case__wall-grid">
+        ${w.items.map(item => renderItem(p, item)).join('').replaceAll(' loading="lazy"', '')}
+      </div>
+    </section>`;
+}
+
 function renderItem(p, [kind, a, b, c]) {
   if (kind === 'module') return renderModule(p, a);
+  if (kind === 'wall') return renderWall(p, a);
   if (kind === 'quote') return `<p class="case__quote">“${a}”</p>`;
   if (kind === 'story') return renderStory(p, a);
   if (kind === 'video') {
     // en silencio y en bucle; se reproduce solo mientras está en pantalla (ver watchVideos).
     // Con "reducir movimiento" no arranca solo y muestra controles
     const play = REDUCED_MOTION ? 'controls' : 'data-autoplay loop';
-    return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="none" aria-label="${p.title}"></video>`;
+    return `<video${b ? ` class="${b}"` : ''} src="img/${a}"${c ? ` poster="img/${c}"` : ''} ${play} muted playsinline preload="none" aria-label="${p.title}"></video>`;
   }
   if (kind === 'film') {
     // vídeo largo con sonido: no arranca solo, se ve con controles
     return `<video class="${b}" src="img/${a}"${c ? ` poster="img/${c}"` : ''} controls playsinline preload="none" aria-label="${p.title}"></video>`;
   }
-  return `<img class="${a}" src="img/${kind}" alt="${p.title}" loading="lazy">`;
+  return `<img${a ? ` class="${a}"` : ''} src="img/${kind}" alt="${p.title}" loading="lazy">`;
 }
 
 function renderProject(key) {
